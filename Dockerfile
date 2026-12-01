@@ -2,7 +2,7 @@
 # Multi-stage build for minimal image size
 
 # Build stage
-FROM python:3.14-alpine AS builder
+FROM python:3.15-alpine AS builder
 
 # Install system dependencies required for building
 RUN apk add --no-cache \
@@ -35,7 +35,7 @@ RUN uv venv && \
     uv pip install --no-deps .
 
 # Runtime stage
-FROM python:3.14-alpine AS runtime
+FROM python:3.15-alpine AS runtime
 
 # Upgrade the base packages first: the python:*-alpine tag is rebuilt less
 # often than Alpine ships security fixes, so the image otherwise inherits
