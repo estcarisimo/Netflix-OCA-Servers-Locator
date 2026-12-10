@@ -36,6 +36,11 @@ pip install -e ".[dev]"
 pre-commit install
 ```
 
+`pre-commit` is only installed on Python 3.11 or newer, because current releases
+of it and of its `filelock` dependency no longer support 3.10. On 3.10, skip
+`pre-commit install` and run `uv run ruff check .` and `uv run ruff format .`
+by hand.
+
 Verify the CLI is wired up:
 
 ```bash

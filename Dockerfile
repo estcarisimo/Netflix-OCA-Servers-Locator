@@ -51,7 +51,7 @@ RUN apk upgrade --no-cache && \
 # own copies of msgpack and setuptools (pip/_vendor/vendor.txt), which Trivy
 # scans and reports against, so remove pip and the ensurepip wheel outright.
 RUN /usr/local/bin/python -m pip uninstall --yes pip && \
-    rm -rf /usr/local/lib/python3.14/ensurepip/_bundled
+    rm -rf /usr/local/lib/python3.*/ensurepip/_bundled
 
 # Create non-root user for security
 RUN addgroup -g 1000 netflix && \
@@ -93,7 +93,7 @@ CMD ["--help"]
 # Metadata labels
 LABEL org.opencontainers.image.title="Netflix OCA Locator"
 LABEL org.opencontainers.image.description="Ephemeral container to locate Netflix Open Connect Appliances"
-LABEL org.opencontainers.image.version="2.1.0"
+LABEL org.opencontainers.image.version="2.2.0"
 LABEL org.opencontainers.image.authors="Esteban Carisimo"
 LABEL org.opencontainers.image.source="https://github.com/estcarisimo/Netflix-OCA-Servers-Locator"
 LABEL org.opencontainers.image.licenses="MIT"
