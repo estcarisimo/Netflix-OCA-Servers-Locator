@@ -11,7 +11,27 @@ than list every change.
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-09
+
 ### Security
+
+- **Closed all 39 open Dependabot alerts for `filelock`** by moving the locked
+  version from 3.32.4 to 4.4.2. Every patched `filelock` requires Python 3.11
+  or newer, so with the project floor at 3.10 the resolver could not move and
+  Dependabot's own security update failed. `filelock` only arrives through
+  `pre-commit` → `virtualenv`, and `pre-commit` itself needs 3.11+ since 4.7.0,
+  so `pre-commit` is now a dev dependency on Python 3.11+ only. The 3.10
+  environment no longer installs `filelock` at all, and `requires-python` stays
+  at `>=3.10`. `filelock` was never a runtime dependency of the tool.
+- **The Trivy scan now builds the image without the layer cache and with a
+  fresh base pull, and reruns every Monday.** The ten open OpenSSL findings
+  (`libssl3`/`libcrypto3` 3.5.9-r2, five CVEs, one HIGH) were reported against
+  a cached `apk upgrade` layer that predated Alpine's 3.5.10-r0 fix, not
+  against what a real build produces. The weekly schedule means new Alpine
+  fixes, and new CVEs, reach the results without waiting for a push.
+- The runtime image's `ensurepip` cleanup no longer hard-codes `python3.14`.
+  After the move to `python:3.15-alpine` the path stopped matching and the
+  bundled pip wheel survived in the image.
 
 - **Cleared all ten open Trivy findings against the Docker image** (9 HIGH,
   1 MEDIUM). Seven were util-linux/`libuuid` CVEs already fixed in
@@ -79,8 +99,8 @@ than list every change.
 
 ### Changed
 
-- The Docker image now builds on `python:3.14-alpine` instead of
-  `python:3.11-alpine`. The CI matrix was extended to 3.14 in the same change so
+- The Docker image now builds on `python:3.15-alpine` instead of
+  `python:3.11-alpine` (via 3.14). The CI matrix was extended to 3.14 in the same change so
   the tested range covers what the container actually runs.
 - Upgraded the full locked dependency set, including several majors: pytest
   8→9, pytest-cov 6→7, rich 14→15, virtualenv 20→21.
@@ -209,7 +229,8 @@ Its development spans the whole pre-package history of the project:
 - **2024-02** — general cleanup; MIT license added.
 - **2025-04-16** — improved output readability.
 
-[Unreleased]: https://github.com/estcarisimo/Netflix-OCA-Servers-Locator/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/estcarisimo/Netflix-OCA-Servers-Locator/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/estcarisimo/Netflix-OCA-Servers-Locator/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/estcarisimo/Netflix-OCA-Servers-Locator/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/estcarisimo/Netflix-OCA-Servers-Locator/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/estcarisimo/Netflix-OCA-Servers-Locator/releases/tag/v1.0.0

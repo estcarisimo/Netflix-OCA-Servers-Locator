@@ -13,8 +13,8 @@ authors:
     affiliation: Northwestern University
 repository-code: https://github.com/estcarisimo/Netflix-OCA-Servers-Locator
 license: MIT
-version: 2.1.0
-date-released: "2026-08-30"
+version: 2.2.0
+date-released: "2026-12-09"
 keywords:
   - netflix
   - open connect

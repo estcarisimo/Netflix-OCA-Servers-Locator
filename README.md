@@ -317,7 +317,7 @@ uv pip install dist/*.whl
 
 ```text
 ╔═══════════════════════════════════════════════════════════╗
-║         🌐 Netflix OCA Locator v2.1.0 🌐                  ║
+║         🌐 Netflix OCA Locator v2.2.0 🌐                  ║
 ║                                                           ║
 ║  Discover Netflix's Open Connect Appliances serving       ║
 ║  your network for optimal streaming performance           ║
@@ -379,7 +379,7 @@ If you use Netflix OCA Locator in your research, please cite it. GitHub's
   author  = {Carisimo, Esteban},
   title   = {Netflix {OCA} Locator},
   year    = {2026},
-  version = {2.1.0},
+  version = {2.2.0},
   url     = {https://github.com/estcarisimo/Netflix-OCA-Servers-Locator},
   license = {MIT}
 }

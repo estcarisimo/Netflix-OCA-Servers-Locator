@@ -1,6 +1,6 @@
 [project]
 name = "netflix-oca-locator"
-version = "2.1.0"
+version = "2.2.0"
 description = "A tool to identify Netflix's Open Connect Appliances (OCAs) allocated to your network"
 readme = "README.md"
 license = {file = "LICENSE"}

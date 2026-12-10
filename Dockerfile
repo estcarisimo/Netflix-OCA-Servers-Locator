@@ -93,7 +93,7 @@ CMD ["--help"]
 # Metadata labels
 LABEL org.opencontainers.image.title="Netflix OCA Locator"
 LABEL org.opencontainers.image.description="Ephemeral container to locate Netflix Open Connect Appliances"
-LABEL org.opencontainers.image.version="2.1.0"
+LABEL org.opencontainers.image.version="2.2.0"
 LABEL org.opencontainers.image.authors="Esteban Carisimo"
 LABEL org.opencontainers.image.source="https://github.com/estcarisimo/Netflix-OCA-Servers-Locator"
 LABEL org.opencontainers.image.licenses="MIT"
