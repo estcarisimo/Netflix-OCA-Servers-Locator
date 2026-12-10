@@ -51,7 +51,7 @@ RUN apk upgrade --no-cache && \
 # own copies of msgpack and setuptools (pip/_vendor/vendor.txt), which Trivy
 # scans and reports against, so remove pip and the ensurepip wheel outright.
 RUN /usr/local/bin/python -m pip uninstall --yes pip && \
-    rm -rf /usr/local/lib/python3.14/ensurepip/_bundled
+    rm -rf /usr/local/lib/python3.*/ensurepip/_bundled
 
 # Create non-root user for security
 RUN addgroup -g 1000 netflix && \
